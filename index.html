@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbeef4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloom">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and private
+   IDEA a refined frosted-glass phone app, the approved minimalist Bloom sample
+   PICTURE the thin cycle ring on Home, round colour-coded days on Calendar
+   COLOUR pale pink to lilac ground, plum ink, rose accent, lilac and violet for fertility
+   TYPE Manrope throughout
+   LAYOUT one phone-width column centred on the gradient; icon-only glass tab bar */
+:root{color-scheme:light dark;
+--bg1:light-dark(#fdf3f7,#24141d);--bg2:light-dark(#f1e6f7,#191427);
+--ink:light-dark(#4a2b3b,#f7e8f0);--mute:light-dark(#8d6479,#c9a6b9);
+--glass:light-dark(rgba(255,255,255,.52),rgba(255,255,255,.07));--edge:light-dark(rgba(255,255,255,.88),rgba(255,255,255,.12));
+--soft:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));--solid:light-dark(#fff,rgba(255,255,255,.16));
+--acc:light-dark(#d65b92,#f08ab4);--per:#f07aa9;--lil:light-dark(#ece3fb,#3e3159);--vio:#9d7be6;
+--sel:light-dark(#4a2b3b,#f7e8f0);--selInk:light-dark(#fff,#2a1622);--warn:light-dark(rgba(255,236,244,.75),rgba(240,122,169,.12));
+--b1:light-dark(#f8b9d2,#6d2350);--b2:light-dark(#dccbf5,#36286b);--sh:light-dark(rgba(160,80,120,.18),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{-webkit-tap-highlight-color:transparent;margin:0;background:linear-gradient(165deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(80px);opacity:.55;z-index:0;pointer-events:none}
+body::before{width:320px;height:320px;background:var(--b1);top:-110px;right:-110px}
+body::after{width:280px;height:280px;background:var(--b2);bottom:60px;left:-130px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+[hidden]{display:none!important}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) max(18px,env(safe-area-inset-right,0px)) 120px max(18px,env(safe-area-inset-left,0px))}
+.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.ey{font-size:13px;color:var(--mute);font-weight:600}
+h1{font-size:clamp(24px,7vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:2px 0 0}
+.acts{display:flex;gap:8px}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.ib:disabled{opacity:.35;cursor:default}
+.g{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--edge);border-radius:22px;box-shadow:0 1px 2px rgba(120,60,90,.04),0 10px 28px -14px var(--sh)}
+.card{padding:16px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.two>.card{margin:0}
+.k{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.s{font-size:13px;color:var(--mute)}
+.v{font-size:18px;font-weight:800;letter-spacing:-.015em;margin-top:6px}
+h3{font-size:14px;font-weight:700;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h3 em{font-style:normal;color:var(--mute);font-weight:600;font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.ic{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--acc);flex:none}
+.ic .i{width:16px;height:16px}
+.ring{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:2px auto 10px}
+.ring svg{width:100%;height:100%;display:block}
+.ring .m{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.num{font-size:clamp(44px,14vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--acc);margin:4px 0}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--edge);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--acc);color:#fff;font-weight:700;font-size:15px;padding:14px;border-radius:16px;min-height:50px;box-shadow:0 12px 22px -10px rgba(214,91,146,.65)}
+.cta:active{transform:scale(.985)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:14px;background:var(--solid);border:1px solid var(--edge);font-weight:700;font-size:13px;min-height:42px}
+.link{color:var(--acc);font-weight:700;font-size:13px;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--edge);background:var(--soft);min-height:38px}
+.chip.on{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.seg{display:flex;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--edge);gap:2px}
+.seg button{flex:1;font-size:13px;font-weight:700;padding:8px 6px;border-radius:10px;color:var(--mute);min-height:38px}
+.seg .on{background:var(--solid);color:var(--ink);box-shadow:0 2px 8px -2px var(--sh)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.flow button{display:grid;justify-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--mute);padding:11px 0 9px;border-radius:14px;background:var(--soft);border:1px solid var(--edge)}
+.flow .on{background:var(--solid);color:var(--acc);box-shadow:0 6px 14px -6px rgba(214,91,146,.5);border-color:transparent}
+.drops{display:flex;gap:2px;height:11px;align-items:center}
+.drops i{width:7px;height:10px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:light-dark(#f3c2d6,#6b3d55)}
+.on .drops i{background:var(--per)}
+.drops b{width:10px;height:1.5px;background:currentColor;opacity:.6}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center;font-size:14px;font-weight:600}
+.cal .h{font-size:11px;color:var(--mute);font-weight:700;padding-bottom:4px}
+.cal button{position:relative;width:min(40px,100%);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center}
+.cal .p{background:var(--per);color:#fff}
+.cal .pr{box-shadow:inset 0 0 0 1.5px var(--per);color:var(--acc)}
+.cal .f{background:var(--lil)}
+.cal .o{background:var(--vio);color:#fff}
+.cal .t{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cal .tr::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
+.cal .o.tr::after,.cal .p.tr::after{background:#fff}
+.cal .hr::before{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 1.5px var(--bg1)}
+.cal .lg{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);font-weight:600;margin-top:14px}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.week div{position:relative;display:grid;justify-items:center;gap:1px;padding:8px 0 12px;border-radius:13px;font-size:10px;color:var(--mute);font-weight:700}
+.week b{font-size:16px;color:var(--ink)}
+.week .tr{background:var(--lil)}
+.week .pk{background:var(--vio);color:#f3ecff}.week .pk b{color:#fff}
+.week .tr::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.week .pk::after{background:#fff}
+.week .past{opacity:.4}
+.week .now{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.week small{position:absolute;top:2px;right:4px;font-size:10px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--edge)}
+.item:last-child{border:0;padding-bottom:2px}
+.item:first-of-type{padding-top:2px}
+.it{font-weight:700;font-size:14px}
+.bar{height:6px;border-radius:4px;background:var(--soft);overflow:hidden;margin:6px 0 12px}
+.bar b{display:block;height:100%;border-radius:4px;background:#e58ab0}
+.bl{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.bl span{color:var(--mute)}
+.stat{font-size:30px;font-weight:800;letter-spacing:-.035em;margin-top:4px}
+.stat span{font-size:14px;color:var(--mute);font-weight:600;letter-spacing:0}
+.cols{display:flex;align-items:flex-end;gap:8px;height:96px;margin:6px 0 22px}
+.cols div{flex:1;border-radius:8px 8px 3px 3px;background:light-dark(#f3cddd,#5a3149);position:relative;min-height:6px}
+.cols div.on{background:var(--acc)}
+.cols span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute);font-weight:700}
+.cols em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:10px;font-weight:700}
+.warn{background:var(--warn)}
+textarea,input[type=date],input[type=number],input[type=password],input[type=text],select{width:100%;padding:11px 13px;border-radius:13px;border:1px solid var(--edge);background:var(--soft);font-size:16px}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.note{font-size:12px;color:var(--mute);text-align:center;margin:12px 0}
+.del{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:7px 11px;border-radius:11px;font-weight:700;font-size:12px;background:var(--soft);border:1px solid var(--edge);color:var(--mute)}
+.del .i{width:14px;height:14px}
+.del.arm{background:var(--acc);color:#fff;border-color:var(--acc)}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;font-weight:600;font-size:14px}
+.switch input{width:20px;height:20px;accent-color:#d65b92}
+.pin{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.pin i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.pin i.on{background:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:280px;margin:0 auto}
+.pad button{height:60px;border-radius:20px;font-size:22px;font-weight:700}
+.err{color:var(--acc);font-size:13px;font-weight:700;min-height:18px}
+details summary{cursor:pointer;font-weight:700;font-size:13px;margin-top:12px;color:var(--acc)}
+details ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+details li{margin-bottom:4px}
+.nav{position:fixed;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(484px,calc(100% - 36px));display:flex;justify-content:space-around;padding:8px;border-radius:24px}
+.nav button{width:52px;height:42px;display:grid;place-items:center;border-radius:15px;color:light-dark(#b08a9c,#a5869a)}
+.nav .i{width:20px;height:20px}
+.nav .on{background:var(--solid);color:var(--acc);box-shadow:0 4px 12px -4px var(--sh)}
+.toast{position:fixed;z-index:9;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 10px 9px 16px;border-radius:16px;font-weight:700;font-size:13px;white-space:nowrap}
+.toast button{color:var(--acc);font-weight:800;padding:6px 10px;border-radius:10px;background:var(--solid)}
+@keyframes fade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19h4L19 9l-4-4L5 15z"/><path d="M13 7l4 4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c3.5 0 6 6 6 10a6 6 0 0 1-12 0c0-4 2.5-10 6-10z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5 7.5 7.5 0 1 0 19 14.5z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l8-8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+</defs></svg>
+
+<div class="app"><main id="view"></main></div>
+<nav class="nav g" id="nav">
+  <button data-act="tab" data-v="home" aria-label="Home"><svg class="i"><use href="#i-home"/></svg></button>
+  <button data-act="tab" data-v="cal" aria-label="Calendar"><svg class="i"><use href="#i-cal"/></svg></button>
+  <button data-act="tab" data-v="log" aria-label="Daily log"><svg class="i"><use href="#i-edit"/></svg></button>
+  <button data-act="tab" data-v="love" aria-label="Intimacy"><svg class="i"><use href="#i-heart"/></svg></button>
+  <button data-act="tab" data-v="stats" aria-label="Insights"><svg class="i"><use href="#i-chart"/></svg></button>
+</nav>
+<div class="toast g" id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const today=()=>ymd(new Date());
+const fmt=(s,o={day:'numeric',month:'short'})=>parse(s).toLocaleDateString('en-GB',o);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const I=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const nameOf=x=>x.replace(/^[^A-Za-z]+/,'');
+
+const FLOWS=['none','spotting','light','medium','heavy'],PFLOW=['light','medium','heavy'],DROPS={none:0,spotting:1,light:1,medium:2,heavy:3};
+const SYM=['Cramps','Headache','Bloating','Acne','Tender breasts','Back pain','Cravings','Nausea','Fatigue','Discharge'];
+const MOOD=['😄 Happy','😌 Calm','😴 Tired','😢 Sad','😤 Irritable','😰 Anxious','🥰 Loving'];
+const METHODS=['Condom','Pill','IUD','Withdrawal','Other','None'];
+const DRIVE=['Low','Medium','High'];
+const PH={men:['Menstrual phase','drop','#f07aa9','Rest, stay warm and drink plenty of water. Iron-rich food helps.'],fol:['Follicular phase','leaf','#7fc8a9','Energy is rising. A good time for new plans and harder workouts.'],fert:['Fertile window','egg','#b9a0ef',''],ov:['Ovulation day','egg','#9d7be6',''],lut:['Luteal phase','moon','#c9a0b8','Energy may dip. Rest and warm food help.'],late:['Period is late','clock','#e58ab0','Stress, travel, illness or pregnancy can delay a period.']};
+const DEF={v:1,settings:{name:'',cycleLen:28,periodLen:5,mode:'track',remind:2,hideHome:false,hearts:true,pin:null},logs:{},intim:{}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function normalize(o){const s=clone(DEF);if(o&&typeof o==='object'){o=clone(o);if(o.settings&&typeof o.settings==='object')Object.assign(s.settings,o.settings);if(o.logs&&typeof o.logs==='object')s.logs=o.logs;if(o.intim&&typeof o.intim==='object')s.intim=o.intim;if(+o.u)s.u=+o.u}return s}
+
+let arm=null,undoSnap=null;
+let S=clone(DEF),tab='home',sel=today(),calM=today().slice(0,8)+'01',unlocked=false,pinIn='',range='month',resetArm=false,pending=null,storeMode='local',lv={d:today(),p:true,m:'Condom',dr:'Medium',n:''};
+try{const r=localStorage.getItem('bloom-v1');if(r)S=normalize(JSON.parse(r))}catch(e){}
+
+/* ---------- storage ---------- */
+let ref=null,saveT=0,chain=Promise.resolve();
+let touched=false;
+function save(){touched=true;S.u=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{const body=clone(S);try{localStorage.setItem('bloom-v1',JSON.stringify(body))}catch(e){}if(ref)chain=chain.then(()=>ref.set(body)).catch(e=>{if(e&&e.code==='quota_exceeded')toast('Storage is full, export a backup')})},500)}
+async function initStore(){
+  try{
+    const c=window.claude;if(!c||!c.use)return;
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+    const id=user?await user.id():null;if(!db||!id)return;
+    const r=db.doc('data/users/'+id+'/bloom');
+    const snap=await Promise.race([r.get(),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),10000))]);
+    ref=r;storeMode='cloud';
+    const cd=snap.exists?snap.data():null;
+    if(cd&&!touched&&(+cd.u||0)>=(+S.u||0)){S=normalize(cd);try{localStorage.setItem('bloom-v1',JSON.stringify(S))}catch(e){}}
+    else if(touched||Object.keys(S.logs).length||Object.keys(S.intim).length){chain=chain.then(()=>ref.set(clone(S))).catch(()=>{})}
+    render();
+  }catch(e){render()}
+}
+
+/* ---------- data + cycle model ---------- */
+const getLog=d=>S.logs[d]||{flow:'none',sym:[],mood:[],note:''};
+function setLog(d,patch){const l={...getLog(d),...patch};if(l.flow==='none'&&!l.sym.length&&!l.mood.length&&!l.note)delete S.logs[d];else S.logs[d]=l;save()}
+function periods(){const days=Object.keys(S.logs).filter(d=>PFLOW.includes(S.logs[d].flow)).sort(),P=[];for(const d of days){const l=P[P.length-1];if(l&&diff(d,l.end)<=2)l.end=d;else P.push({start:d,end:d})}return P}
+const lockedLove=()=>!!S.settings.pin&&!unlocked;
+const allIntim=()=>Object.entries(S.intim).flatMap(([d,a])=>(a||[]).map(e=>({...e,d}))).sort((a,b)=>a.d<b.d?1:-1);
+
+function model(){
+  const st=S.settings,t=today(),P=periods(),starts=P.map(p=>p.start),gaps=[];
+  for(let i=1;i<starts.length;i++){const g=diff(starts[i],starts[i-1]);if(g>=18&&g<=60)gaps.push(g)}
+  const rg=gaps.slice(-6),cyc=rg.length?Math.round(avg(rg)):(+st.cycleLen||28);
+  const lens=P.filter(p=>diff(t,p.end)>=2).map(p=>diff(p.end,p.start)+1).slice(-6),per=lens.length?Math.round(avg(lens)):(+st.periodLen||5);
+  const pd=new Set();P.forEach(p=>{for(let d=p.start;d<=p.end;d=add(d,1))pd.add(d)});
+  const M={P,starts,gaps,cyc,per,t,pd,pred:new Set(),fert:new Set(),ov:new Set(),preds:[]};
+  if(!P.length){M.empty=true;return M}
+  const last=P[P.length-1];M.last=last;
+  M.next=add(last.start,cyc);M.day=diff(t,last.start)+1;M.late=diff(t,M.next);
+  M.ovDate=add(M.next,-14);M.fs=add(M.ovDate,-5);M.fe=add(M.ovDate,1);
+  const base=M.late>0?t:M.next;for(let k=0;k<13;k++)M.preds.push(add(base,cyc*k));
+  const mark=n=>{const o=add(n,-14);M.ov.add(o);for(let i=-5;i<=1;i++)if(i)M.fert.add(add(o,i))};
+  for(let i=1;i<starts.length;i++)mark(starts[i]);
+  mark(M.next);M.preds.slice(1).forEach(mark);
+  M.preds.forEach(s=>{for(let i=0;i<per;i++){const d=add(s,i);if(d>last.end&&!pd.has(d))M.pred.add(d)}});
+  const ongoing=t<=last.end||(diff(t,last.end)<=1&&M.day<=per);
+  if(ongoing)for(let d=add(last.end,1);d<=add(last.start,per-1);d=add(d,1))M.pred.add(d);
+  M.phase=ongoing?'men':M.late>0?'late':t===M.ovDate?'ov':(t>=M.fs&&t<=M.fe)?'fert':t<M.fs?'fol':'lut';
+  M.ovs=[...M.ov].sort();
+  return M;
+}
+function phaseOf(d,M){
+  if(M.pd.has(d))return 'men';if(M.ov.has(d)||M.fert.has(d))return 'ov';
+  const s=[...M.starts].reverse().find(x=>x<=d);if(!s)return null;
+  const o=M.ovs.find(x=>x>=s);return !o||d>o?'lut':'fol';
+}
+function fertileTip(ph){const m=S.settings.mode;if(m==='ttc')return ph==='ov'?'Your most fertile day. A great day to try.':'High chance of conceiving. Good days to try.';if(m==='avoid')return 'High chance of pregnancy. Use protection.';return ph==='ov'?'Your egg is released around today. Highest chance of pregnancy.':'Pregnancy is most likely on these days.'}
+const chance=ph=>ph==='ov'?'Peak chance':ph==='fert'?'High chance':ph==='late'?'Check if late':'Low chance';
+
+/* ---------- small parts ---------- */
+const hdr=(ey,title,acts='')=>`<header class="hd"><div><div class="ey">${ey}</div><h1>${title}</h1></div><div class="acts">${acts}</div></header>`;
+const gearBtn=`<button class="ib g" data-act="tab" data-v="set" aria-label="Settings">${I('gear')}</button>`;
+const notice=(icon,k,v,s)=>`<div class="g card warn"><div class="row"><div class="ic">${I(icon)}</div><div class="grow"><div class="k">${k}</div><div class="it" style="margin-top:2px">${v}</div>${s?`<div class="s">${s}</div>`:''}</div></div></div>`;
+const chips=(list,on,act,multi,lab=x=>cap(x))=>`<div class="chips">${list.map(x=>{const o=multi?on.includes(x):on===x;return `<button class="chip ${o?'on':''}" data-act="${act}" data-v="${esc(x)}" aria-pressed="${o}">${esc(lab(x))}</button>`}).join('')}</div>`;
+const delBtn=(k,lbl)=>`<button class="del ${arm===k?'arm':''}" data-act="del" data-v="${esc(k)}" aria-label="Delete">${arm===k?'Tap to confirm':I('trash')+(lbl===''?'':(lbl||'Delete'))}</button>`;
+
+function testAdvice(M){
+  if(M.empty||M.late<1)return '';
+  const unp=allIntim().some(e=>e.d>=M.last.start&&!e.p);
+  if(!unp&&S.settings.mode!=='ttc')return '';
+  return notice('flask','Pregnancy test','Your period is '+plural(M.late,'day')+' late',(unp&&!lockedLove()?'You logged unprotected intimacy this cycle. ':'')+'Home tests are most accurate from the first day of a missed period.');
+}
+const TRY_OFF=[-5,-3,-2,-1,0];
+function tryPlan(M){if(M.empty)return null;const t=M.t,ov=M.ovs.find(o=>add(o,1)>=t);if(!ov)return null;const days=[];for(let i=-5;i<=1;i++)days.push({d:add(ov,i),peak:i>=-2&&i<=0,tr:TRY_OFF.includes(i),ov:i===0});return {ov,days,start:add(ov,-5),end:add(ov,1)}}
+function vTry(M){
+  const T=tryPlan(M);if(!T)return '';const t=M.t,show=!lockedLove(),nx=T.days.find(x=>x.tr&&x.d>=t);
+  const status=t<T.start?`Window opens in ${plural(diff(T.start,t),'day')}`:nx&&nx.d===t?(nx.peak?'Today is a peak day to try':'Today is a good day to try'):nx?'Next best day: '+fmt(nx.d,{weekday:'short',day:'numeric',month:'short'}):'Last fertile day of this window';
+  const cells=T.days.map(x=>{const done=show&&S.intim[x.d]&&S.intim[x.d].length;return `<div class="${x.tr?'tr':''} ${x.peak?'pk':''} ${x.d<t?'past':''} ${x.d===t?'now':''}">${fmt(x.d,{weekday:'narrow'})}<b>${parse(x.d).getDate()}</b>${done?'<small>✓</small>':''}</div>`}).join('');
+  return `<div class="g card"><h3>Best days to conceive <em>${fmt(T.start)} – ${fmt(T.end)}</em></h3>
+  <div class="week">${cells}</div>
+  <div class="row" style="margin-top:12px;justify-content:space-between"><div class="it">${status}</div><span class="pill"><span class="dot" style="background:var(--vio)"></span>Ovulation ${fmt(T.ov)}</span></div>
+  <div class="s" style="margin-top:6px">Try every 1–2 days in the window. Purple days are the peak.${show?' ✓ shows days you logged intimacy.':''}</div>
+  <details><summary>Tips for conceiving</summary><ul><li>Take folic acid (400 mcg a day), ideally before you conceive.</li><li>Ovulation (LH) test strips from about ${fmt(add(T.ov,-3))} can confirm your peak days.</li><li>Clear, stretchy "egg-white" discharge means you're at your most fertile.</li><li>Every other day is enough. Daily sex isn't needed.</li><li>See a doctor if not pregnant after 12 months of trying (6 months if 35 or older).</li></ul></details></div>`;
+}
+
+/* ---------- views ---------- */
+function ringSVG(M){
+  const C=Math.max(M.cyc,M.day),R=86,arc=(from,len,col)=>`<circle cx="100" cy="100" r="${R}" fill="none" style="stroke:${col}" stroke-width="10" stroke-linecap="round" pathLength="${C}" stroke-dasharray="${Math.max(len-.3,.01)} ${C}" stroke-dashoffset="${-from}"/>`;
+  const fs=diff(M.fs,M.last.start),ov=diff(M.ovDate,M.last.start),a=((M.day-.5)/C)*2*Math.PI-Math.PI/2;
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="${R}" fill="none" style="stroke:var(--soft)" stroke-width="10"/>${arc(0,M.per,'#f07aa9')}${arc(fs,7,'light-dark(#ddd0f7,#5a4a86)')}${arc(ov,1,'#9d7be6')}${M.late>0?arc(M.cyc,C-M.cyc,'#f6b7cf'):''}</g><circle cx="${100+R*Math.cos(a)}" cy="${100+R*Math.sin(a)}" r="8" style="fill:light-dark(#fff,#3a2433);stroke:var(--ink)" stroke-width="2.5"/></svg>`;
+}
+function greet(){const h=new Date().getHours();return (h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.settings.name?', '+esc(S.settings.name):'')}
+function vOnboard(){
+  const t=today();
+  return hdr(fmt(t,{weekday:'long',day:'numeric',month:'long'}),greet(),gearBtn)+`<div class="g card"><div class="row"><div class="ic">${I('spark')}</div><div class="it">Welcome to Bloom</div></div>
+  <p class="s" style="margin:10px 0 0">Tell Bloom about your last period to predict your next period, ovulation and fertile window.</p>
+  <label for="obStart">When did your last period start?</label><input type="date" id="obStart" max="${t}" value="${add(t,-7)}">
+  <div class="two" style="margin:0"><div><label for="obLen">Days it lasted</label><input type="number" id="obLen" min="1" max="12" value="${esc(S.settings.periodLen)}"></div>
+  <div><label for="obCyc">Usual cycle (days)</label><input type="number" id="obCyc" min="18" max="60" value="${esc(S.settings.cycleLen)}"></div></div>
+  <div style="margin-top:16px"><button class="cta" data-act="onboard">Start tracking</button></div><p class="note">Not sure about your cycle? Leave 28. Bloom learns from what you log.</p></div>`;
+}
+function vHome(){
+  const M=model(),st=S.settings,t=M.t;
+  if(M.empty)return vOnboard();
+  let top,bigv,bot;
+  if(M.phase==='men'){top='Period';bigv='Day '+M.day;bot='of your period'}
+  else if(M.late>0){top='Late by';bigv=M.late;bot=(M.late===1?'day':'days')+' · cycle day '+M.day}
+  else if(M.late===0){top='Period due';bigv='Today';bot='cycle day '+M.day}
+  else{top='Period in';bigv=-M.late;bot=(M.late===-1?'day':'days')+' · cycle day '+M.day}
+  const ph=PH[M.phase],tip=(M.phase==='fert'||M.phase==='ov')?fertileTip(M.phase):ph[3];
+  const nextP=M.late>0?t:M.next,untilN=diff(nextP,t);
+  const ovS=t<M.ovDate?'in '+plural(diff(M.ovDate,t),'day'):t===M.ovDate?'today':'passed';
+  const soon=M.phase!=='men'&&M.late<=0&&-M.late<=+st.remind?notice('bell','Reminder',M.late===0?'Your period may start today':'Your period may start in '+plural(-M.late,'day'),'Keep pads or a cup in your bag.'):'';
+  const todayP=PFLOW.includes(getLog(t).flow);
+  const btn=todayP?`<button class="cta" data-act="goLog" data-v="${t}">${I('check')}Period logged today · Edit</button>`:`<button class="cta" data-act="quickPeriod">${I('plus')}${M.phase==='men'?"Log today's flow":'Log period'}</button>`;
+  let love='';
+  if(!st.hideHome&&!lockedLove()){const c=allIntim().filter(e=>e.d>=M.last.start);if(c.length){const pr=Math.round(c.filter(e=>e.p).length/c.length*100);love=`<div class="g card"><div class="row"><div class="ic">${I('heart')}</div><div class="grow"><div class="k">Intimacy this cycle</div><div class="it" style="margin-top:2px">${plural(c.length,'time')} · ${pr}% protected</div></div></div></div>`}}
+  const fw=st.mode==='ttc'?vTry(M):`<div class="g card"><div class="row"><div class="ic">${I('egg')}</div><div class="grow"><div class="it">Fertile window</div><div class="s">${fmt(M.fs)} – ${fmt(M.fe)}</div></div><span class="pill">${t<M.fs?'In '+plural(diff(M.fs,t),'day'):t<=M.fe?'Open now':'Closed'}</span></div></div>`;
+  return hdr(fmt(t,{weekday:'long',day:'numeric',month:'long'}),greet(),gearBtn)+`
+  <div class="g card" style="padding:18px 16px 16px"><div class="ring">${ringSVG(M)}<div class="m"><div><div class="k">${top}</div><div class="num" style="${String(bigv).length>3?'font-size:40px':''}">${esc(bigv)}</div><div class="s">${esc(bot)}</div></div></div></div>
+   <div class="pills"><span class="pill"><span class="dot" style="background:${ph[2]}"></span>${ph[0]}</span><span class="pill">${chance(M.phase)}</span></div></div>
+  ${soon}${testAdvice(M)}
+  <div class="two"><div class="g card"><div class="row"><div class="ic">${I('drop')}</div><span class="k">Next period</span></div><div class="v">${fmt(nextP)}</div><div class="s">${untilN>0?'in '+plural(untilN,'day'):'today'} · ${M.per} days</div></div>
+  <div class="g card"><div class="row"><div class="ic">${I('egg')}</div><span class="k">Ovulation</span></div><div class="v">${fmt(M.ovDate)}</div><div class="s">${ovS}</div></div></div>
+  ${fw}
+  <div class="g card"><div class="row"><div class="ic">${I(ph[1])}</div><div class="grow"><div class="it">${ph[0]}</div><div class="s">${esc(tip)}</div></div></div></div>
+  ${love}${btn}
+  <p class="note">Predictions are estimates, not birth control.</p>`;
+}
+function vCal(){
+  const M=model(),t=today(),first=parse(calM),y=first.getFullYear(),mo=first.getMonth();
+  const off=(first.getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),hearts=S.settings.hearts&&!lockedLove(),ttc=S.settings.mode==='ttc',tryD=new Set(M.empty?[]:M.ovs.flatMap(o=>TRY_OFF.map(i=>add(o,i))));
+  let cells=['M','T','W','T','F','S','S'].map(d=>`<span class="h">${d}</span>`).join('');
+  for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let i=1;i<=dim;i++){const d=`${y}-${pad2(mo+1)}-${pad2(i)}`,c=[];
+    if(M.pd.has(d))c.push('p');else if(M.ov.has(d))c.push('o');else if(M.fert.has(d))c.push('f');
+    if(M.pred.has(d)&&!M.pd.has(d))c.push('pr');if(d===t)c.push('t');const tk=ttc&&tryD.has(d)&&!M.pd.has(d);if(tk)c.push('tr');
+    if(hearts&&S.intim[d]&&S.intim[d].length)c.push('hr');const l=S.logs[d];if(l&&(l.sym.length||l.mood.length||l.note))c.push('lg');
+    cells+=`<button class="${c.join(' ')}" data-act="goLog" data-v="${d}" aria-label="${fmt(d,{day:'numeric',month:'long'})}${tk?', good day to try':''}">${i}</button>`}
+  let rows='';
+  if(!M.empty){const fwS=t<M.fs?'In '+plural(diff(M.fs,t),'day'):t<=M.fe?'Open now':'Closed',nx=M.late>0?t:M.next,un=diff(nx,t);
+    rows=`<div class="g card" style="padding:6px 16px">${ttc?'':`<div class="item"><div class="ic">${I('egg')}</div><div class="grow"><div class="it">Fertile window</div><div class="s">${fmt(M.fs)} – ${fmt(M.fe)} · peak ${fmt(add(M.ovDate,-2))} – ${fmt(M.ovDate)}</div></div><span class="pill">${fwS}</span></div>`}
+    <div class="item"><div class="ic">${I('drop')}</div><div class="grow"><div class="it">Next period</div><div class="s">${fmt(nx)} – ${fmt(add(nx,M.per-1))} · predicted</div></div><span class="pill">${un>0?plural(un,'day'):'Today'}</span></div></div>`}
+  const fc=M.empty?'<p class="s">Log a period to see your forecast.</p>':M.preds.slice(1,4).map(s=>`<div class="item"><div class="grow"><div class="it">${fmt(s)} – ${fmt(add(s,M.per-1))}</div><div class="s">Ovulation ${fmt(add(s,M.cyc-14))}${ttc?' · try '+fmt(add(s,M.cyc-19))+' – '+fmt(add(s,M.cyc-14)):''}</div></div><span class="s">${fmt(s,{year:'numeric'})}</span></div>`).join('');
+  const ttcCard=M.empty?'':ttc?vTry(M):`<div class="g card"><div class="row"><div class="ic">${I('spark')}</div><div class="grow"><div class="it">Trying to conceive?</div><div class="s">Show the best days to try</div></div><button class="btn" data-act="mode" data-v="ttc">Turn on</button></div></div>`;
+  return hdr('Cycle calendar',first.toLocaleDateString('en-GB',{month:'long'})+(y!==parse(t).getFullYear()?' '+y:''),`<button class="ib g" data-act="mon" data-v="-1" aria-label="Previous month">${I('l')}</button><button class="ib g" data-act="mon" data-v="1" aria-label="Next month">${I('r')}</button>`)+`
+  <div class="g card" style="padding:16px 12px"><div class="cal">${cells}</div>
+  <div class="leg"><span><i style="background:var(--per)"></i>Period</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--per)"></i>Predicted</span><span><i style="background:var(--lil)"></i>Fertile</span><span><i style="background:var(--vio)"></i>Ovulation</span>${ttc?'<span><i style="background:var(--acc);width:5px;height:5px"></i>Try</span>':''}${hearts?'<span><i style="background:var(--acc)"></i>Intimacy</span>':''}</div></div>
+  ${rows}${ttcCard}
+  <div class="g card"><h3>Later cycles</h3>${fc}</div><p class="note">Tap any day to log or edit it.</p>`;
+}
+function vLog(){
+  const l=getLog(sel),t=today(),M=model(),ents=S.intim[sel]||[];
+  const dayN=!M.empty&&sel>=M.starts[0]?' · Day '+(diff(sel,[...M.starts].reverse().find(x=>x<=sel))+1):'';
+  const iv=!ents.length?'none':ents[0].p?'p':'u';
+  return hdr((sel===t?'Today':fmt(sel,{weekday:'short'}))+', '+fmt(sel,{day:'numeric',month:'short'})+dayN,'Daily log',`<button class="ib g" data-act="day" data-v="-1" aria-label="Previous day">${I('l')}</button><button class="ib g" data-act="day" data-v="1" aria-label="Next day" ${sel>=t?'disabled':''}>${I('r')}</button>`)+`
+  ${S.logs[sel]?`<div class="g card" style="padding:10px 12px 10px 16px"><div class="row"><div class="grow"><div class="it">Logged by mistake?</div><div class="s">Clear removes everything on this day</div></div>${delBtn('clear:'+sel,'Clear day')}</div></div>`:''}
+  <div class="g card"><h3>Flow <em>tap again to clear</em></h3><div class="flow">${FLOWS.map(f=>`<button class="${l.flow===f?'on':''}" data-act="flow" data-v="${f}" aria-pressed="${l.flow===f}"><span class="drops">${f==='none'?'<b></b>':'<i></i>'.repeat(DROPS[f])}</span>${cap(f)}</button>`).join('')}</div></div>
+  <div class="g card"><h3>Symptoms <em>${l.sym.length?l.sym.length+' selected':'tap to select'}</em></h3>${chips(SYM,l.sym,'sym',1)}</div>
+  <div class="g card"><h3>Mood</h3>${chips(MOOD,l.mood,'mood',1,nameOf)}</div>
+  ${lockedLove()?'':`<div class="g card"><h3>Intimacy <button class="link" data-act="loveDay">Details</button></h3><div class="seg">${[['none','None'],['p','Protected'],['u','Unprotected']].map(([k,n])=>`<button class="${iv===k?'on':''}" data-act="qLove" data-v="${k}">${n}</button>`).join('')}</div>${ents.length>1?`<div class="s" style="margin-top:8px">${ents.length} entries on this day</div>`:''}</div>`}
+  <div class="g card"><h3>Note</h3><textarea id="note" placeholder="Add a note…">${esc(l.note)}</textarea></div>
+  <p class="note">Bloom app 1.0 · Everything saves automatically · <button class="link" data-act="tab" data-v="manage">Manage logs</button></p>`;
+}
+function vLock(){
+  return hdr('Private','Intimacy')+`<div class="g card" style="text-align:center;padding:26px 16px"><div class="ic" style="margin:0 auto;width:44px;height:44px;border-radius:15px">${I('lock')}</div><div class="it" style="margin-top:12px">Enter your PIN</div><div class="s">This section is locked.</div>
+  <div class="pin">${[0,1,2,3].map(i=>`<i class="${i<pinIn.length?'on':''}"></i>`).join('')}</div><div class="err" id="pinErr"></div>
+  <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button class="g" data-act="pin" data-v="${k}" aria-label="${k==='⌫'?'Delete digit':k}">${k}</button>`).join('')}</div></div>`;
+}
+function vLove(){
+  if(lockedLove())return vLock();
+  const M=model(),t=today(),all=allIntim();
+  const from=range==='week'?add(t,-6):range==='month'?t.slice(0,8)+'01':t.slice(0,5)+'01-01';
+  const inR=all.filter(e=>e.d>=from&&e.d<=t),prot=inR.filter(e=>e.p).length;
+  const byPh={men:[],fol:[],ov:[],lut:[]};if(!M.empty)all.forEach(e=>{const p=phaseOf(e.d,M);if(p&&e.dr)byPh[p].push(DRIVE.indexOf(e.dr)+1)});
+  const phRows=[['men','Menstrual'],['fol','Follicular'],['ov','Fertile'],['lut','Luteal']].map(([k,n])=>{const a=byPh[k];return `<div class="bl">${n}<span>${a.length?DRIVE[Math.round(avg(a))-1]:'No logs'}</span></div><div class="bar"><b style="width:${a.length?avg(a)/3*100:0}%"></b></div>`}).join('');
+  let fert='';
+  if(!M.empty){const f=all.filter(e=>e.d>=M.fs&&e.d<=M.fe);if(f.length){const u=f.filter(e=>!e.p).length;fert=notice('shield','Fertile window',plural(f.length,'log')+' in your fertile window',[...new Set(f.map(e=>e.d))].sort().map(d=>fmt(d)).join(', ')+(u?' · '+u+' unprotected':'')+' · '+(S.settings.mode==='ttc'?'good timing for conceiving':'higher chance of pregnancy'))}}
+  const recent=all.slice(0,6).map(e=>`<div class="item"><div class="ic">${I(e.p?'shield':'heart')}</div><div class="grow"><div class="it">${fmt(e.d)}${!M.empty&&(M.fert.has(e.d)||M.ov.has(e.d))?' · fertile':''}</div><div class="s">${e.p?'Protected':'Unprotected'}${e.m?' · '+esc(e.m):''}${e.dr?' · '+esc(e.dr.toLowerCase())+' drive':''}${e.n?' · '+esc(e.n):''}</div></div>${delBtn('love:'+e.d+'|'+e.id,'')}</div>`).join('')||'<p class="s" style="margin:0">No entries yet.</p>';
+  return hdr('Private · only you can see this','Intimacy',S.settings.pin?`<button class="ib g" data-act="lock" aria-label="Lock">${I('lock')}</button>`:gearBtn)+`
+  <div class="g card"><h3>New entry</h3>
+  <input type="date" id="lvDate" max="${t}" value="${esc(lv.d)}" aria-label="Date">
+  <label>Protection</label><div class="seg"><button class="${lv.p?'on':''}" data-act="lvP" data-v="1">Protected</button><button class="${lv.p?'':'on'}" data-act="lvP" data-v="0">Unprotected</button></div>
+  <label>Method</label>${chips(METHODS,lv.m,'lvM')}
+  <label>Sex drive</label><div class="seg">${DRIVE.map(x=>`<button class="${lv.dr===x?'on':''}" data-act="lvD" data-v="${x}">${x}</button>`).join('')}</div>
+  <label for="lvN">Private note</label><input type="text" id="lvN" maxlength="140" placeholder="Optional" value="${esc(lv.n)}">
+  <div style="margin-top:16px"><button class="cta" data-act="saveLove">Save entry</button></div></div>
+  ${fert}${testAdvice(M)}
+  <div class="g card"><div class="seg" style="margin-bottom:14px">${['week','month','year'].map(r=>`<button class="${range===r?'on':''}" data-act="range" data-v="${r}">${cap(r)}</button>`).join('')}</div>
+  <div class="two" style="margin:0"><div><div class="k">Logged</div><div class="stat">${inR.length} <span>${inR.length===1?'time':'times'}</span></div></div><div><div class="k">Protected</div><div class="stat">${inR.length?Math.round(prot/inR.length*100)+'%':'–'} <span>${prot} of ${inR.length}</span></div></div></div></div>
+  <div class="g card"><h3>Sex drive by phase</h3>${phRows}</div>
+  <div class="g card"><h3>Recent <button class="link" data-act="tab" data-v="manage">See all</button></h3>${recent}</div>
+  <p class="note">${S.settings.pin?'Locked with your PIN.':'Set a PIN in Settings to lock this section.'}</p>`;
+}
+function vStats(){
+  const M=model();
+  if(M.empty)return hdr('Your cycles','Insights',gearBtn)+`<div class="g card"><p class="s" style="margin:0">Log your first period to see insights.</p></div>`;
+  const g=M.gaps.slice(-6),sd=g.length>1?Math.sqrt(avg(g.map(x=>(x-avg(g))**2))):null;
+  const reg=sd===null?'Log 3+ cycles':sd<=3?'Regular · ±'+Math.max(1,Math.round(sd))+' days':sd<=7?'Slightly irregular · ±'+Math.round(sd)+' days':'Irregular · ±'+Math.round(sd)+' days';
+  const cyc=[];for(let i=1;i<M.P.length;i++){const len=diff(M.P[i].start,M.P[i-1].start);if(len>=18&&len<=60)cyc.push({s:M.P[i-1].start,len})}
+  const c6=cyc.slice(-6),mx=Math.max(35,...c6.map(c=>c.len));
+  const colsH=c6.length?`<div class="cols">${c6.map((c,i)=>`<div class="${i===c6.length-1?'on':''}" style="height:${c.len/mx*100}%"><em>${c.len}</em><span>${fmt(c.s,{month:'short'})}</span></div>`).join('')}</div>`:'<p class="s" style="margin:0">Log at least 2 periods to see cycle lengths.</p>';
+  const hist=M.P.slice(-6).reverse().map(p=>`<div class="item"><div class="ic">${I('drop')}</div><div class="grow"><div class="it">${fmt(p.start)}${p.end!==p.start?' – '+fmt(p.end):''}</div><div class="s">${plural(diff(p.end,p.start)+1,'day')} · ${fmt(p.start,{year:'numeric'})}</div></div></div>`).join('');
+  const since=add(M.t,-90),cnt={};Object.entries(S.logs).forEach(([d,l])=>{if(d>=since)[...l.sym,...l.mood.map(nameOf)].forEach(x=>cnt[x]=(cnt[x]||0)+1)});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top.length?top[0][1]:1;
+  return hdr(plural(M.P.length,'period')+' logged','Insights',gearBtn)+`
+  <div class="two"><div class="g card"><div class="k">Avg cycle</div><div class="stat">${M.cyc} <span>days</span></div><div class="s">${reg}</div></div><div class="g card"><div class="k">Avg period</div><div class="stat">${M.per} <span>days</span></div><div class="s">${M.per>=2&&M.per<=7?'Within normal range':'Check with a doctor'}</div></div></div>
+  <div class="g card"><h3>Cycle length <em>days</em></h3>${colsH}</div>
+  <div class="g card"><h3>Most logged <em>90 days</em></h3>${top.length?top.map(([k,v])=>`<div class="bl">${esc(k)}<span>${v}</span></div><div class="bar"><b style="width:${v/tm*100}%"></b></div>`).join(''):'<p class="s" style="margin:0">Log symptoms and moods to see patterns.</p>'}</div>
+  <div class="g card"><h3>Recent periods <button class="link" data-act="tab" data-v="manage">Manage</button></h3>${hist}</div>`;
+}
+function vSet(){
+  const st=S.settings,t=today();
+  return hdr('Bloom','Settings')+`<div class="g card"><h3>About you</h3><label for="sName" style="margin-top:0">Name for the greeting</label><input type="text" id="sName" maxlength="30" value="${esc(st.name)}" placeholder="Optional">
+  <div class="two" style="margin:0"><div><label for="sCyc">Usual cycle (days)</label><input type="number" id="sCyc" min="18" max="60" value="${esc(st.cycleLen)}"></div><div><label for="sPer">Usual period (days)</label><input type="number" id="sPer" min="1" max="12" value="${esc(st.periodLen)}"></div></div>
+  <p class="s" style="margin:8px 0 0">Used until you've logged a few cycles. Then Bloom uses your real averages.</p></div>
+  <div class="g card"><h3>Your goal</h3><div class="seg">${[['track','Tracking'],['ttc','Conceive'],['avoid','Avoid pregnancy']].map(([k,n])=>`<button class="${st.mode===k?'on':''}" data-act="mode" data-v="${k}">${n}</button>`).join('')}</div></div>
+  <div class="g card"><h3>Reminder</h3><select id="sRem" aria-label="Remind me before my period">${[0,1,2,3,5].map(n=>`<option value="${n}" ${+st.remind===n?'selected':''}>${n?plural(n,'day')+' before my period':'Off'}</option>`).join('')}</select><p class="s" style="margin:8px 0 0">Shows on Home when you open Bloom.</p></div>
+  <div class="g card"><h3>Privacy</h3>
+  <div class="switch"><span>Hide intimacy from Home</span><input type="checkbox" data-act="tg" data-v="hideHome" ${st.hideHome?'checked':''}></div>
+  <div class="switch"><span>Show intimacy on calendar</span><input type="checkbox" data-act="tg" data-v="hearts" ${st.hearts?'checked':''}></div>
+  ${st.pin?`<p class="s">PIN is on for Intimacy.</p>${lockedLove()?'<p class="s">Unlock Intimacy first to remove your PIN.</p>':'<button class="btn" data-act="pinOff">Remove PIN</button>'}`:`<label for="p1">4-digit PIN for Intimacy</label><div class="two" style="margin:0"><input type="password" inputmode="numeric" maxlength="4" id="p1" placeholder="PIN"><input type="password" inputmode="numeric" maxlength="4" id="p2" placeholder="Repeat PIN"></div><div class="row" style="margin-top:10px"><button class="btn" data-act="pinSet">${I('lock')}Set PIN</button><span class="err" id="pinMsg"></span></div>`}</div>
+  <div class="g card"><h3>Add a past period</h3><div class="two" style="margin:0"><div><label for="apS" style="margin-top:0">Start date</label><input type="date" id="apS" max="${t}" value="${add(t,-30)}"></div><div><label for="apL" style="margin-top:0">Days</label><input type="number" id="apL" min="1" max="12" value="${esc(st.periodLen)}"></div></div><div style="margin-top:10px"><button class="btn" data-act="addPast">${I('plus')}Add period</button></div></div>
+  <div class="g card"><h3>Your data</h3><div class="chips"><button class="btn" data-act="tab" data-v="manage">${I('list')}Manage logs</button><button class="btn" data-act="export">${I('down')}Export</button><label class="btn" style="margin:0">${I('up')}Restore<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+  ${pending?`<p class="s">Backup has ${Object.keys(pending.logs).length} logged days. This replaces everything now in Bloom.</p><div class="chips"><button class="btn" data-act="impYes">Replace my data</button><button class="btn" data-act="impNo">Cancel</button></div>`:''}
+  <p class="s" style="margin:12px 0 0">${storeMode==='cloud'?'Saved to your private storage. Only you can see it, on any device where you open Bloom.':'Saved on this phone only. Nobody else, not even Claude, can see it. Export a backup now and then (to Files or iCloud).'}</p></div>
+  <div class="g card"><h3>Erase data</h3><button class="btn" data-act="reset" style="${resetArm?'background:var(--acc);color:#fff':''}">${I('trash')}${resetArm?'Tap again to erase everything':'Erase all my data'}</button></div>
+  <p class="note">Bloom gives estimates, not medical advice or birth control.<br>Bloom app 1.0</p>`;
+}
+function logSummary(l){const a=[];if(l.flow!=='none')a.push(cap(l.flow)+' flow');if(l.sym.length)a.push(l.sym.join(', '));if(l.mood.length)a.push(l.mood.map(nameOf).join(', '));if(l.note)a.push('“'+l.note.slice(0,40)+(l.note.length>40?'…':'')+'”');return a.join(' · ')}
+function vManage(){
+  const P=periods().slice().reverse(),days=Object.keys(S.logs).sort().reverse(),all=allIntim();
+  const per=P.map(p=>`<div class="item"><div class="ic">${I('drop')}</div><div class="grow"><div class="it">${fmt(p.start)}${p.end!==p.start?' – '+fmt(p.end):''}</div><div class="s">${plural(diff(p.end,p.start)+1,'day')} · ${fmt(p.start,{year:'numeric'})}</div></div>${delBtn('per:'+p.start)}</div>`).join('')||'<p class="s" style="margin:0">No periods logged.</p>';
+  const lg=days.map(d=>`<div class="item"><div class="grow"><div class="it">${fmt(d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div><div class="s">${esc(logSummary(S.logs[d]))}</div></div>${delBtn('day:'+d)}</div>`).join('')||'<p class="s" style="margin:0">No daily logs.</p>';
+  const lv_=lockedLove()?`<p class="s" style="margin:0 0 10px">Intimacy is locked.</p><button class="btn" data-act="tab" data-v="love">${I('lock')}Unlock to manage</button>`:(all.map(e=>`<div class="item"><div class="grow"><div class="it">${fmt(e.d,{day:'numeric',month:'short',year:'numeric'})}</div><div class="s">${e.p?'Protected':'Unprotected'}${e.m?' · '+esc(e.m):''}${e.dr?' · '+esc(e.dr.toLowerCase())+' drive':''}${e.n?' · '+esc(e.n):''}</div></div>${delBtn('love:'+e.d+'|'+e.id)}</div>`).join('')||'<p class="s" style="margin:0">No intimacy logs.</p>');
+  return hdr('Tap delete twice to confirm · undo after','Manage logs',gearBtn)+`
+  <div class="g card"><h3>Periods <em>${P.length}</em></h3><p class="s" style="margin:-6px 0 6px">Deleting a period clears its flow. Symptoms, moods and notes stay.</p>${per}</div>
+  <div class="g card"><h3>Daily logs <em>${days.length}</em></h3>${lg}</div>
+  <div class="g card"><h3>Intimacy <em>${lockedLove()?'locked':all.length}</em></h3>${lv_}</div>
+  <div class="g card"><h3>Delete in bulk</h3><div class="chips">${delBtn('allPer','All periods')}${delBtn('allLog','All daily logs')}${lockedLove()?'':delBtn('allLove','All intimacy')}</div></div>`;
+}
+
+/* ---------- render + actions ---------- */
+const VIEWS={manage:vManage,home:vHome,cal:vCal,log:vLog,love:vLove,stats:vStats,set:vSet};
+function render(){
+  const old=$('#view'),nv=document.createElement('main');nv.id='view';nv.innerHTML=VIEWS[tab]();old.replaceWith(nv);void nv.offsetHeight;
+  document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.v===tab;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
+}
+let toastT=0;function toast(m,undo){const el=$('#toast');el.innerHTML=`<span>${esc(m)}</span>${undo?'<button data-act="undo">Undo</button>':''}`;if(!undo)el.style.paddingRight='16px';else el.style.paddingRight='';el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,undo?6000:2200)}
+function toggleIn(arr,v){return arr.includes(v)?arr.filter(x=>x!==v):[...arr,v]}
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bloom:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=7;for(const c of 'bloom:'+p)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
+function addPeriod(start,len){for(let i=0;i<len;i++){const d=add(start,i);if(d>today())break;if(!PFLOW.includes(getLog(d).flow))setLog(d,{flow:i===0||i===1?'medium':'light'})}}
+
+const A={
+  tab:v=>{tab=v;resetArm=false;arm=null;if(v==='log'&&sel>today())sel=today();render();scrollTo(0,0)},
+  goLog:v=>{sel=v;tab='log';render();scrollTo(0,0)},
+  mon:v=>{const d=parse(calM);d.setMonth(d.getMonth()+ +v);calM=ymd(d);render()},
+  day:v=>{const n=add(sel,+v);if(n<=today()){sel=n;render()}},
+  flow:v=>{undoSnap=clone(S);const was=getLog(sel).flow,nv=was===v?'none':v;setLog(sel,{flow:nv});render();const shown=(document.querySelector('.flow .on')||{dataset:{}}).dataset.v||'?';toast(nv==='none'?'Flow cleared':'Flow: '+shown,true)},
+  sym:v=>{setLog(sel,{sym:toggleIn(getLog(sel).sym,v)});render()},
+  mood:v=>{setLog(sel,{mood:toggleIn(getLog(sel).mood,v)});render()},
+  qLove:v=>{const ents=S.intim[sel]||[],cur=!ents.length?'none':ents[0].p?'p':'u';if(cur===v)return;undoSnap=clone(S);
+    if(v==='none'){delete S.intim[sel];toast('Intimacy removed for this day',true)}
+    else if(!ents.length){S.intim[sel]=[{id:Date.now().toString(36),p:v==='p',m:v==='p'?'Condom':'None',dr:'',n:''}];toast('Intimacy logged',true)}
+    else{ents[0].p=v==='p';if(v!=='p'&&['Condom','Pill','IUD'].includes(ents[0].m))ents[0].m='None';toast('Updated',true)}
+    save();render()},
+  quickPeriod:()=>{undoSnap=clone(S);const t=today();if(!PFLOW.includes(getLog(t).flow))setLog(t,{flow:'medium'});sel=t;tab='log';render();toast('Period logged for today',true)},
+  onboard:()=>{const s=$('#obStart').value,l=Math.min(Math.max(+$('#obLen').value||5,1),12),c=Math.min(Math.max(+$('#obCyc').value||28,18),60);if(!s||s>today())return toast('Pick a date on or before today');S.settings.periodLen=l;S.settings.cycleLen=c;addPeriod(s,l);save();render();toast('All set')},
+  loveDay:()=>{lv.d=sel;tab='love';render();scrollTo(0,0)},
+  lvP:v=>{lv.p=v==='1';if(!lv.p&&['Condom','Pill','IUD'].includes(lv.m))lv.m='None';if(lv.p&&lv.m==='None')lv.m='Condom';render()},
+  lvM:v=>{lv.m=lv.m===v?'':v;render()},
+  lvD:v=>{lv.dr=lv.dr===v?'':v;render()},
+  saveLove:()=>{const d=$('#lvDate').value;if(!d||d>today())return toast('Pick a date on or before today');undoSnap=clone(S);(S.intim[d]=S.intim[d]||[]).push({id:Date.now().toString(36),p:lv.p,m:lv.m,dr:lv.dr,n:$('#lvN').value.trim()});lv.n='';save();render();toast('Entry saved',true)},
+  del:v=>{if(arm!==v){arm=v;render();return}arm=null;undoSnap=clone(S);const i=v.indexOf(':'),k=i<0?v:v.slice(0,i),x=i<0?'':v.slice(i+1);let msg='Deleted';
+    if(k==='per'){const p=periods().find(q=>q.start===x);if(p)for(let d=p.start;d<=p.end;d=add(d,1))if(S.logs[d])setLog(d,{flow:'none'});msg='Period deleted'}
+    else if(k==='day'||k==='clear'){delete S.logs[x];msg=k==='clear'?'Day cleared':'Log deleted'}
+    else if(k==='love'){const [d,id]=x.split('|');S.intim[d]=(S.intim[d]||[]).filter(e=>e.id!==id);if(!S.intim[d].length)delete S.intim[d];msg='Entry deleted'}
+    else if(k==='allPer'){Object.keys(S.logs).forEach(d=>{if(PFLOW.includes(S.logs[d].flow))setLog(d,{flow:'none'})});msg='All periods deleted'}
+    else if(k==='allLog'){S.logs={};msg='All daily logs deleted'}
+    else if(k==='allLove'){S.intim={};msg='All intimacy deleted'}
+    save();render();toast(msg,true)},
+  undo:()=>{if(!undoSnap)return;S=undoSnap;undoSnap=null;save();render();toast('Restored')},
+  range:v=>{range=v;render()},
+  lock:()=>{unlocked=false;pinIn='';render()},
+  pin:async v=>{if(v==='⌫')pinIn=pinIn.slice(0,-1);else if(pinIn.length<4)pinIn+=v;render();if(pinIn.length===4){const ok=(await hash(pinIn))===S.settings.pin;pinIn='';if(ok){unlocked=true;render()}else{render();$('#pinErr').textContent='Wrong PIN, try again'}}},
+  pinSet:async()=>{const a=$('#p1').value,b=$('#p2').value;if(!/^\d{4}$/.test(a))return $('#pinMsg').textContent='Use 4 digits';if(a!==b)return $('#pinMsg').textContent="PINs don't match";S.settings.pin=await hash(a);unlocked=true;save();render();toast('PIN set')},
+  pinOff:()=>{S.settings.pin=null;save();render();toast('PIN removed')},
+  mode:v=>{S.settings.mode=v;save();render()},
+  tg:(v,el)=>{S.settings[v]=el.checked;save()},
+  addPast:()=>{const s=$('#apS').value,l=Math.min(Math.max(+$('#apL').value||5,1),12);if(!s||s>today())return toast('Pick a date on or before today');undoSnap=clone(S);addPeriod(s,l);render();toast('Period added',true)},
+  export:async()=>{let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}if(!dl){const data=JSON.stringify(S),name='bloom-backup-'+today()+'.json';try{const file=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Bloom backup'});toast('Backup ready');return}}catch(e){if(e&&e.name==='AbortError')return toast('Backup cancelled')}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return toast('Backup downloaded')}try{await dl.save({filename:'bloom-backup-'+today()+'.json',data:JSON.stringify(S)});toast('Backup saved')}catch(e){toast(e&&e.code==='declined'?'Backup cancelled':"Couldn't save backup")}},
+  impYes:()=>{undoSnap=clone(S);S=normalize(pending);pending=null;unlocked=false;save();render();toast('Backup restored',true)},
+  impNo:()=>{pending=null;render()},
+  reset:()=>{if(!resetArm){resetArm=true;render();return}undoSnap=clone(S);S=clone(DEF);resetArm=false;unlocked=false;save();tab='home';render();toast('All data erased',true)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(arm&&(!b||b.dataset.act!=='del'||b.dataset.v!==arm)&&!(b&&b.dataset.act==='undo')){arm=null;if(!b){render();return}}if(!b||b.tagName==='INPUT'&&b.type==='checkbox')return;e.preventDefault();A[b.dataset.act]&&A[b.dataset.act](b.dataset.v,b)});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.matches('[data-act=tg]'))return A.tg(el.dataset.v,el);
+  if(el.id==='sCyc'){const n=+el.value;if(n>=18&&n<=60){S.settings.cycleLen=n;save()}}
+  if(el.id==='sPer'){const n=+el.value;if(n>=1&&n<=12){S.settings.periodLen=n;save()}}
+  if(el.id==='sRem'){S.settings.remind=+el.value;save()}
+  if(el.id==='lvDate')lv.d=el.value;
+  if(el.id==='imp'&&el.files[0]){el.files[0].text().then(tx=>{const o=JSON.parse(tx);if(!o||typeof o!=='object'||!o.logs)throw 0;pending=normalize(o);render()}).catch(()=>toast("That file isn't a Bloom backup"))}
+});
+let noteT=0;
+document.addEventListener('input',e=>{const el=e.target;
+  if(el.id==='note'){clearTimeout(noteT);const d=sel,v=el.value;noteT=setTimeout(()=>setLog(d,{note:v.slice(0,1000)}),400)}
+  if(el.id==='sName'){S.settings.name=el.value.slice(0,30);save()}
+  if(el.id==='lvN')lv.n=el.value;
+});
+render();
+initStore();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+
+</body>
+</html>
