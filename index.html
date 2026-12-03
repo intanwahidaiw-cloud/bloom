@@ -77,6 +77,7 @@ h3 em{font-style:normal;color:var(--mute);font-weight:600;font-size:12px}
 .seg{display:flex;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--edge);gap:2px}
 .seg button{flex:1;font-size:13px;font-weight:700;padding:8px 6px;border-radius:10px;color:var(--mute);min-height:38px}
 .seg .on{background:var(--solid);color:var(--ink);box-shadow:0 2px 8px -2px var(--sh)}
+.fhint{margin:12px 2px 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.fhint b{color:var(--acc);font-weight:700}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .flow button{display:grid;justify-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--mute);padding:11px 0 9px;border-radius:14px;background:var(--soft);border:1px solid var(--edge)}
 .flow .on{background:var(--solid);color:var(--acc);box-shadow:0 6px 14px -6px rgba(214,91,146,.5);border-color:transparent}
@@ -375,12 +376,12 @@ function vLog(){
   const iv=!ents.length?'none':ents[0].p?'p':'u';
   return hdr((sel===t?'Today':fmt(sel,{weekday:'short'}))+', '+fmt(sel,{day:'numeric',month:'short'})+dayN,'Daily log',`<button class="ib g" data-act="day" data-v="-1" aria-label="Previous day">${I('l')}</button><button class="ib g" data-act="day" data-v="1" aria-label="Next day" ${sel>=t?'disabled':''}>${I('r')}</button>`)+`
   ${S.logs[sel]?`<div class="g card" style="padding:10px 12px 10px 16px"><div class="row"><div class="grow"><div class="it">Logged by mistake?</div><div class="s">Clear removes everything on this day</div></div>${delBtn('clear:'+sel,'Clear day')}</div></div>`:''}
-  <div class="g card"><h3>Flow <em>tap again to clear</em></h3><div class="flow">${FLOWS.map(f=>`<button class="${l.flow===f?'on':''}" data-act="flow" data-v="${f}" aria-pressed="${l.flow===f}"><span class="drops">${f==='none'?'<b></b>':'<i></i>'.repeat(DROPS[f])}</span>${cap(f)}</button>`).join('')}</div></div>
+  <div class="g card"><h3>Flow <em>tap again to clear</em></h3><div class="flow">${FLOWS.map(f=>`<button class="${l.flow===f?'on':''}" data-act="flow" data-v="${f}" aria-pressed="${l.flow===f}"><span class="drops">${f==='none'?'<b></b>':'<i></i>'.repeat(DROPS[f])}</span>${cap(f)}</button>`).join('')}</div>${l.flow==='spotting'?'<p class="fhint">Spotting is not counted as a period day. If your period has started, choose <b>Light</b>, <b>Medium</b> or <b>Heavy</b> so Day 1 moves to this day.</p>':''}</div>
   <div class="g card"><h3>Symptoms <em>${l.sym.length?l.sym.length+' selected':'tap to select'}</em></h3>${chips(SYM,l.sym,'sym',1)}</div>
   <div class="g card"><h3>Mood</h3>${chips(MOOD,l.mood,'mood',1,nameOf)}</div>
   ${lockedLove()?'':`<div class="g card"><h3>Intimacy <button class="link" data-act="loveDay">Details</button></h3><div class="seg">${[['none','None'],['p','Protected'],['u','Unprotected']].map(([k,n])=>`<button class="${iv===k?'on':''}" data-act="qLove" data-v="${k}">${n}</button>`).join('')}</div>${ents.length>1?`<div class="s" style="margin-top:8px">${ents.length} entries on this day</div>`:''}</div>`}
   <div class="g card"><h3>Note</h3><textarea id="note" placeholder="Add a note…">${esc(l.note)}</textarea></div>
-  <p class="note">Bloom app 1.0 · Everything saves automatically · <button class="link" data-act="tab" data-v="manage">Manage logs</button></p>`;
+  <p class="note">Bloom app 1.1 · Everything saves automatically · <button class="link" data-act="tab" data-v="manage">Manage logs</button></p>`;
 }
 function vLock(){
   return hdr('Private','Intimacy')+`<div class="g card" style="text-align:center;padding:26px 16px"><div class="ic" style="margin:0 auto;width:44px;height:44px;border-radius:15px">${I('lock')}</div><div class="it" style="margin-top:12px">Enter your PIN</div><div class="s">This section is locked.</div>
@@ -445,7 +446,7 @@ function vSet(){
   ${pending?`<p class="s">Backup has ${Object.keys(pending.logs).length} logged days. This replaces everything now in Bloom.</p><div class="chips"><button class="btn" data-act="impYes">Replace my data</button><button class="btn" data-act="impNo">Cancel</button></div>`:''}
   <p class="s" style="margin:12px 0 0">${storeMode==='cloud'?'Saved to your private storage. Only you can see it, on any device where you open Bloom.':'Saved on this phone only. Nobody else, not even Claude, can see it. Export a backup now and then (to Files or iCloud).'}</p></div>
   <div class="g card"><h3>Erase data</h3><button class="btn" data-act="reset" style="${resetArm?'background:var(--acc);color:#fff':''}">${I('trash')}${resetArm?'Tap again to erase everything':'Erase all my data'}</button></div>
-  <p class="note">Bloom gives estimates, not medical advice or birth control.<br>Bloom app 1.0</p>`;
+  <p class="note">Bloom gives estimates, not medical advice or birth control.<br>Bloom app 1.1</p>`;
 }
 function logSummary(l){const a=[];if(l.flow!=='none')a.push(cap(l.flow)+' flow');if(l.sym.length)a.push(l.sym.join(', '));if(l.mood.length)a.push(l.mood.map(nameOf).join(', '));if(l.note)a.push('“'+l.note.slice(0,40)+(l.note.length>40?'…':'')+'”');return a.join(' · ')}
 function vManage(){
